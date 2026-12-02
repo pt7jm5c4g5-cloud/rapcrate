@@ -1,1 +1,10 @@
-{"offset": 120}
+{
+  "offset": 240,
+  "available": 145,
+  "attempted": 120,
+  "failed": [
+    "a:76",
+    "a:134"
+  ],
+  "unattempted": 666
+}
