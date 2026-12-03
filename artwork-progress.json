@@ -1,9 +1,21 @@
 {
-  "offset": 720,
-  "available": 604,
+  "offset": 36,
+  "available": 711,
   "attempted": 120,
   "failed": [
-    "a:519"
+    "a:701",
+    "a:704",
+    "a:707",
+    "p:Autumn!",
+    "p:Ghostface Killah",
+    "p:Glokk40Spaz",
+    "p:Gucci Mane",
+    "p:Gunna",
+    "p:Ice Cube",
+    "p:Isaiah Rashad",
+    "p:J. Cole",
+    "p:JAY-Z",
+    "p:JID"
   ],
-  "unattempted": 208
+  "unattempted": 89
 }
