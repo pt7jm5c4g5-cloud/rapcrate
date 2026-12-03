@@ -109,8 +109,9 @@ def checkpoint():
  print(f'Active covers: {report["active_available"]}/{len(albums)}; missing: {len(remaining)}; attempted: {len(attempted)}; cooldown: {report["cooldown"]}',flush=True)
 for batch in range(batches):
  missing=[a for a in albums if not path(key(a)).exists() and key(a) not in attempted and retry.get(key(a),{}).get('next',0)<=time.time()]
- missing.sort(key=lambda a:(retry.get(key(a),{}).get('count',0),a['artist'].lower(),a['id']))
+ missing.sort(key=lambda a:(a.get('type')=='single',retry.get(key(a),{}).get('count',0),a['artist'].lower(),a['id']))
  if not missing or time.monotonic()>=deadline:break
+ if any(a.get('type')!='single' for a in missing):missing=[a for a in missing if a.get('type')!='single']
  print(f'Batch {batch+1}/{batches}: up to {min(limit,len(missing))} covers',flush=True)
  with ThreadPoolExecutor(max_workers=4) as pool:
   pending={}
