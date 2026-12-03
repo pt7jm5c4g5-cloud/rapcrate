@@ -14,12 +14,12 @@ import threading
 lock=threading.Lock()
 retryfile=root/'artwork-progress.json'
 old=load(retryfile,{})
-retry=old.get('retry',{}) if old.get('engine')=='5.0' else {}
+retry=old.get('retry',{}) if old.get('engine')=='5.1' else {}
 blocked.update({k:v for k,v in old.get('provider_cooldowns',{}).items() if v>time.time()})
 errors=[]
 healthy=set()
 provider_failures={}
-print('Artwork Engine 5.0 — multi-source discovery',flush=True)
+print('Artwork Engine 5.1 — smart title matching',flush=True)
 def norm(s):
  s=unicodedata.normalize('NFKD',s.lower().translate(str.maketrans({'$':'s','ø':'o','&':' and ','’':"'"}))).encode('ascii','ignore').decode()
  return re.sub(r'[^a-z0-9]','',s)
@@ -72,21 +72,44 @@ aliases={134:['Half Blood (BloodLuxe)','Half Blood Bloodluxe','Half Blood / Bloo
 artist_alias={'LL Cool J':['LL COOL J'],'GZA':['GZA/Genius','The Genius','GZA & DJ Muggs','DJ Muggs & GZA'],'8Ball & MJG':['Eightball & MJG','8Ball and MJG'],'JAY-Z':['Jay-Z','Jay Z'],'Slayr':['slayr']}
 # Search aliases are separate from display titles; never change card IDs.
 aliases.update({214:['G.O.A.T. Featuring James T. Smith'],223:['Extinction Level Event: The Final World Front','E.L.E. (Extinction Level Event): The Final World Front'],442:["I Don’t Like Shit, I Don’t Go Outside: An Album by Earl Sweatshirt"],519:['Bang, Pt. 2','Bang Part 2'],707:['Choices: The Album'],1117:['Animal Ambition: An Untamed Desire to Win'],1119:['Space Age 4 Eva','Space Age 4-Eva'],970:['Free Guwop EP']})
-def match(a,t,artist):
+from difflib import SequenceMatcher
+
+def edition(s):
+ return set(re.findall(r'\b(?:deluxe|instrumental|remix|live|remaster(?:ed)?|expanded|anniversary|clean|sped up|slowed)\b',s.lower()))
+def canonical(s,artist):
+ s=s.lower().replace('ø','o').replace('$','s')
+ s=re.sub(r'^'+re.escape(artist.lower())+r'\s+presents?\s+','',s)
+ s=re.sub(r'\s*[\[(]soundtrack from and inspired by the motion picture[\])]', '',s)
+ s=re.sub(r'\s*[\[(](?:original motion picture soundtrack|soundtrack|single|ep)[\])]$', '',s)
+ return title(s)
+def score(a,t,artist):
  artists={norm(x) for x in [a['artist'],*artist_alias.get(a['artist'],[]),*a.get('artist_aliases',[])]}
  if a['id']==1119:artists.add(norm('8 Ball'))
- if norm(artist) not in artists:return False
- names={title(x) for x in [a['name'],*aliases.get(a['id'],[]),*a.get('aliases',[])]}
- return title(t) in names
+ if norm(artist) not in artists:return 0
+ names=[a['name'],*aliases.get(a['id'],[]),*a.get('aliases',[])]
+ if edition(t)-set().union(*(edition(n) for n in names)):return 0
+ x=canonical(t,artist)
+ if not x:return 0
+ best=0
+ for n in names:
+  y=canonical(n,a['artist'])
+  if x==y:best=max(best,1.0)
+  elif min(len(x),len(y))>=10 and abs(len(x)-len(y))<=3:
+   r=SequenceMatcher(None,x,y,autojunk=False).ratio()
+   if r>=.94:best=max(best,r)
+ return best
 
+def match(a,t,artist):return score(a,t,artist)>=.94
+
+def ranked(a,rows,source):
+ ranked_rows=sorted([(score(a,t,ar),t,ar,u) for t,ar,u in rows if u],reverse=True)
+ if not ranked_rows or ranked_rows[0][0]<.94:return []
+ top=ranked_rows[0]
+ if top[0]<1 and any(r[0]>=top[0]-.025 and canonical(r[1],r[2])!=canonical(top[1],top[2]) for r in ranked_rows[1:]):return []
+ print('MATCH',source,repr(top[2]),repr(top[1]),f'{top[0]:.0%}',flush=True)
+ return [r[3] for r in ranked_rows if r[0]>=.94 and canonical(r[1],r[2])==canonical(top[1],top[2])]
 def apple(rows,a,verbose=True):
- urls=[]
- for x in rows:
-  if not x.get('artworkUrl100'):continue
-  t=x.get('collectionName',''); artist=x.get('artistName','')
-  if match(a,t,artist):urls.append(x['artworkUrl100'].replace('100x100','300x300'))
-  elif verbose and norm(artist)==norm(a['artist']):print('REJECT Apple:',repr(artist),repr(t),flush=True)
- return urls
+ return ranked(a,[(x.get('collectionName',''),x.get('artistName',''),x.get('artworkUrl100','').replace('100x100','300x300')) for x in rows],'Apple')
 disc_attempted=set()
 def discography(n):
  k='artist:'+n
@@ -117,11 +140,7 @@ def resolve_primary(a):
   urls=apple(j.get('results',[]),a)
   if urls:return urls
   j=api('https://api.deezer.com/search/album',{'q':term}) or {}
-  urls=[]
-  for x in j.get('data',[]):
-   t=x.get('title',''); artist=x.get('artist',{}).get('name','')
-   if match(a,t,artist):urls.append(x.get('cover_medium'))
-   elif norm(artist)==norm(a['artist']):print('REJECT Deezer:',repr(artist),repr(t),flush=True)
+  urls=ranked(a,[(x.get('title',''),x.get('artist',{}).get('name',''),x.get('cover_medium')) for x in j.get('data',[])],'Deezer')
   if any(urls):return urls
  if a.get('type')=='single':
   j=api('https://itunes.apple.com/search',{'term':term,'entity':'song','limit':30,'country':'US'}) or {}
@@ -174,7 +193,7 @@ def checkpoint():
  remaining=[key(a) for a in albums if key(a) not in mapping]
  for k in list(retry):
   if k in mapping:retry.pop(k,None)
- report={'missing_releases':[{'id':key(a),'artist':a['artist'],'title':a['name'],'type':a.get('type','unclassified'),'retry':retry.get(key(a),{})} for a in albums if key(a) in remaining],'engine':'5.0','provider_errors':errors[-100:],'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
+ report={'missing_releases':[{'id':key(a),'artist':a['artist'],'title':a['name'],'type':a.get('type','unclassified'),'retry':retry.get(key(a),{})} for a in albums if key(a) in remaining],'engine':'5.1','provider_errors':errors[-100:],'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
  for p,content in [(root/'artwork.js','window.RC_ART = '+json.dumps(mapping)+';\n'),(root/'missing-artwork.txt','\n'.join(remaining)),(cachefile,json.dumps(cache,ensure_ascii=False)),(state,json.dumps(report,indent=2)),(root/'artwork-candidates.json',json.dumps(candidates,indent=2,ensure_ascii=False))]:
   tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(content);tmp.replace(p)
  print(f'Active covers: {report["active_available"]}/{len(albums)}; missing: {len(remaining)}; attempted: {len(attempted)}; cooldown: {report["cooldown"]}',flush=True)
@@ -203,7 +222,7 @@ for batch in range(batches):
     failed.append(k);cache.pop(k,None);consecutive_failures+=1
     count=retry.get(k,{}).get('count',0)+1
     retry[k]={'count':count,'next':time.time()+min(604800,21600*2**min(count-1,5))}
-   print(k,'OK' if url else 'RETRY LATER',flush=True)
+   print(k,'OK' if url else 'RETRY LATER', '| attempted:',len(attempted),'| failed:',len(failed),flush=True)
   for a in missing[:limit]:
    if time.monotonic()>=deadline :
     print('Stopping batch: time budget',flush=True);break
