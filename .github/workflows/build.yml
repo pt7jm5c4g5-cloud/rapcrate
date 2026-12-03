@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - run: pip install Pillow
       - run: python build_art.py
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
       - name: Save artwork for next batch
         run: |
           git config user.name 'github-actions[bot]'
