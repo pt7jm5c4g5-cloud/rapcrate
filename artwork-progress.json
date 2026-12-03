@@ -1,7 +1,7 @@
 {
   "offset": 0,
-  "available": 741,
-  "attempted": 22,
+  "available": 742,
+  "attempted": 13,
   "failed": [
     "a:223",
     "a:519",
@@ -11,7 +11,6 @@
     "a:306",
     "a:345",
     "a:214",
-    "a:134",
     "a:704",
     "a:707",
     "a:76",
