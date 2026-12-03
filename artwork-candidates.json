@@ -1,0 +1,38 @@
+{
+  "a:970": {
+    "artist": "21 Savage",
+    "title": "Free Guwop",
+    "matches": [
+      {
+        "source": "Cover Art Archive",
+        "title": "Free Guwop EP",
+        "page": "https://musicbrainz.org/release-group/24e8bc60-2940-4c71-ab86-72671850e58e",
+        "image": "https://coverartarchive.org/release-group/24e8bc60-2940-4c71-ab86-72671850e58e/front-250"
+      }
+    ]
+  },
+  "a:1191": {
+    "artist": "8Ball & MJG",
+    "title": "Space Age 4 Eva",
+    "matches": [
+      {
+        "source": "Cover Art Archive",
+        "title": "Space Age 4 Eva",
+        "page": "https://musicbrainz.org/release-group/d34adfa1-91ff-3a0b-8104-68a8f6e9e294",
+        "image": "https://coverartarchive.org/release-group/d34adfa1-91ff-3a0b-8104-68a8f6e9e294/front-250"
+      }
+    ]
+  },
+  "a:2376": {
+    "artist": "tana",
+    "title": "Antisocial 2",
+    "matches": [
+      {
+        "source": "Cover Art Archive",
+        "title": "Antisocial 2",
+        "page": "https://musicbrainz.org/release-group/f5a039c0-efe1-4f74-99e9-313c4aa0fc06",
+        "image": "https://coverartarchive.org/release-group/f5a039c0-efe1-4f74-99e9-313c4aa0fc06/front-250"
+      }
+    ]
+  }
+}
