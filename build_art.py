@@ -14,12 +14,12 @@ import threading
 lock=threading.Lock()
 retryfile=root/'artwork-progress.json'
 old=load(retryfile,{})
-retry=old.get('retry',{}) if old.get('engine')=='4.4' else {}
+retry=old.get('retry',{}) if old.get('engine')=='5.0' else {}
 blocked.update({k:v for k,v in old.get('provider_cooldowns',{}).items() if v>time.time()})
 errors=[]
 healthy=set()
 provider_failures={}
-print('Artwork Engine 4.4 — discography and matching build',flush=True)
+print('Artwork Engine 5.0 — multi-source discovery',flush=True)
 def norm(s):
  s=unicodedata.normalize('NFKD',s.lower().translate(str.maketrans({'$':'s','ø':'o','&':' and ','’':"'"}))).encode('ascii','ignore').decode()
  return re.sub(r'[^a-z0-9]','',s)
@@ -45,7 +45,7 @@ def get(url,api=False):
   if e.code==429:
    delay=e.headers.get('Retry-After','900');blocked[host]=time.time()+max(60,int(delay) if delay.isdigit() else 900)
  except Exception as e:
-  print('NETWORK ERROR',host,type(e).__name__,str(e),flush=True);errors.append((host,str(e)))
+  print('NETWORK ERROR',host,type(e).__name__,type(e).__name__,flush=True);errors.append((host,type(e).__name__))
  return None
 def api(url,params):
  b=get(url+'?'+urllib.parse.urlencode(params),True)
@@ -71,9 +71,10 @@ def save(job):
 aliases={134:['Half Blood (BloodLuxe)','Half Blood Bloodluxe','Half Blood / Bloodluxe','Half Blood: Bloodluxe'],181:['In My Lifetime, Vol. 1'],185:['The Blueprint 2: The Gift & The Curse'],201:['War & Peace Vol. 1 (The War Disc)'],202:['War & Peace Vol. 2 (The Peace Disc)'],230:['Extinction Level Event 2: The Wrath of God'],294:['Set the Tone (Guns & Roses)'],410:["Lupe Fiasco's Food & Liquor"],411:["Lupe Fiasco's The Cool"],413:['Food & Liquor II: The Great American Rap Album Pt. 1']}
 artist_alias={'LL Cool J':['LL COOL J'],'GZA':['GZA/Genius','The Genius','GZA & DJ Muggs','DJ Muggs & GZA'],'8Ball & MJG':['Eightball & MJG','8Ball and MJG'],'JAY-Z':['Jay-Z','Jay Z'],'Slayr':['slayr']}
 # Search aliases are separate from display titles; never change card IDs.
-aliases.update({214:['G.O.A.T. Featuring James T. Smith'],223:['Extinction Level Event: The Final World Front','E.L.E. (Extinction Level Event): The Final World Front'],442:["I Don’t Like Shit, I Don’t Go Outside: An Album by Earl Sweatshirt"],519:['Bang, Pt. 2','Bang Part 2'],707:['Choices: The Album'],1117:['Animal Ambition: An Untamed Desire to Win'],1191:['Space Age 4 Eva','Space Age 4-Eva'],970:['Free Guwop EP']})
+aliases.update({214:['G.O.A.T. Featuring James T. Smith'],223:['Extinction Level Event: The Final World Front','E.L.E. (Extinction Level Event): The Final World Front'],442:["I Don’t Like Shit, I Don’t Go Outside: An Album by Earl Sweatshirt"],519:['Bang, Pt. 2','Bang Part 2'],707:['Choices: The Album'],1117:['Animal Ambition: An Untamed Desire to Win'],1119:['Space Age 4 Eva','Space Age 4-Eva'],970:['Free Guwop EP']})
 def match(a,t,artist):
  artists={norm(x) for x in [a['artist'],*artist_alias.get(a['artist'],[]),*a.get('artist_aliases',[])]}
+ if a['id']==1119:artists.add(norm('8 Ball'))
  if norm(artist) not in artists:return False
  names={title(x) for x in [a['name'],*aliases.get(a['id'],[]),*a.get('aliases',[])]}
  return title(t) in names
@@ -84,7 +85,7 @@ def apple(rows,a,verbose=True):
   if not x.get('artworkUrl100'):continue
   t=x.get('collectionName',''); artist=x.get('artistName','')
   if match(a,t,artist):urls.append(x['artworkUrl100'].replace('100x100','300x300'))
-  elif verbose:print('REJECT Apple:',repr(artist),repr(t),flush=True)
+  elif verbose and norm(artist)==norm(a['artist']):print('REJECT Apple:',repr(artist),repr(t),flush=True)
  return urls
 disc_attempted=set()
 def discography(n):
@@ -102,7 +103,7 @@ def discography(n):
   rows.extend(j.get('results',[]))
  if rows:cache[k]=rows
  return rows
-def resolve(a):
+def resolve_primary(a):
  k='a:'+str(a['id']); direct=overrides.get(k) or a.get('artwork_url')
  if direct:return [direct] if isinstance(direct,str) else direct
  if isinstance(cache.get(k),str):return [cache[k]]
@@ -120,7 +121,7 @@ def resolve(a):
   for x in j.get('data',[]):
    t=x.get('title',''); artist=x.get('artist',{}).get('name','')
    if match(a,t,artist):urls.append(x.get('cover_medium'))
-   else:print('REJECT Deezer:',repr(artist),repr(t),flush=True)
+   elif norm(artist)==norm(a['artist']):print('REJECT Deezer:',repr(artist),repr(t),flush=True)
   if any(urls):return urls
  if a.get('type')=='single':
   j=api('https://itunes.apple.com/search',{'term':term,'entity':'song','limit':30,'country':'US'}) or {}
@@ -129,6 +130,36 @@ def resolve(a):
  if os.getenv('MUSICBRAINZ','0')!='1':return []
  j=api('https://musicbrainz.org/ws/2/release-group/',{'query':f'releasegroup:"{a["name"]}" AND artist:"{a["artist"]}"','fmt':'json','limit':10}) or {}
  return ['https://coverartarchive.org/release-group/'+x['id']+'/front-250' for x in j.get('release-groups',[]) if any(match(a,x.get('title',''),y.get('name','')) for y in x.get('artist-credit',[]))]
+# Additional providers are opt-in; metadata discovery does not grant artwork rights.
+# Approved URLs can be placed in artwork-overrides.json using stable a:ID keys.
+candidates=load(root/'artwork-candidates.json',{})
+def discover(a):
+ k='a:'+str(a['id']); found=[]
+ term=a['artist']+' '+a['name']
+ token=os.getenv('DISCOGS_TOKEN')
+ if token:
+  j=api('https://api.discogs.com/database/search',{'artist':a['artist'],'release_title':a['name'],'type':'release','per_page':15,'token':token}) or {}
+  for x in j.get('results',[]):
+   found.append({'source':'Discogs','title':x.get('title'),'page':'https://www.discogs.com'+x.get('uri',''),'image':x.get('cover_image')})
+ key=os.getenv('LASTFM_API_KEY')
+ if key:
+  j=api('https://ws.audioscrobbler.com/2.0/',{'method':'album.getinfo','artist':a['artist'],'album':a['name'],'api_key':key,'format':'json'}) or {}
+  x=j.get('album',{})
+  if x and match(a,x.get('name',''),x.get('artist','')):
+   found.append({'source':'Last.fm','title':x.get('name'),'page':x.get('url'),'image':next((i.get('#text') for i in reversed(x.get('image',[])) if i.get('#text')),None)})
+ if os.getenv('MB_DISCOVERY','1')=='1':
+  j=api('https://musicbrainz.org/ws/2/release-group/',{'query':f'releasegroup:"{a["name"]}" AND artist:"{a["artist"]}"','fmt':'json','limit':10}) or {}
+  for x in j.get('release-groups',[]):
+   if any(match(a,x.get('title',''),y.get('name','')) for y in x.get('artist-credit',[])):
+    found.append({'source':'Cover Art Archive','title':x.get('title'),'page':'https://musicbrainz.org/release-group/'+x['id'],'image':'https://coverartarchive.org/release-group/'+x['id']+'/front-250'})
+ if found:candidates[k]= {'artist':a['artist'],'title':a['name'],'matches':found}
+ return found
+
+def resolve(a):
+ urls=resolve_primary(a)
+ if urls:return urls
+ if a['id']>=0:discover(a)
+ return []
 from collections import Counter
 artist_counts=Counter(a['artist'] for a in albums if not path('a:'+str(a['id'])).exists())
 state=root/'artwork-progress.json'
@@ -143,8 +174,8 @@ def checkpoint():
  remaining=[key(a) for a in albums if key(a) not in mapping]
  for k in list(retry):
   if k in mapping:retry.pop(k,None)
- report={'missing_releases':[{'id':key(a),'artist':a['artist'],'title':a['name'],'type':a.get('type','unclassified'),'retry':retry.get(key(a),{})} for a in albums if key(a) in remaining],'engine':'4.4','provider_errors':errors[-100:],'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
- for p,content in [(root/'artwork.js','window.RC_ART = '+json.dumps(mapping)+';\n'),(root/'missing-artwork.txt','\n'.join(remaining)),(cachefile,json.dumps(cache,ensure_ascii=False)),(state,json.dumps(report,indent=2))]:
+ report={'missing_releases':[{'id':key(a),'artist':a['artist'],'title':a['name'],'type':a.get('type','unclassified'),'retry':retry.get(key(a),{})} for a in albums if key(a) in remaining],'engine':'5.0','provider_errors':errors[-100:],'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
+ for p,content in [(root/'artwork.js','window.RC_ART = '+json.dumps(mapping)+';\n'),(root/'missing-artwork.txt','\n'.join(remaining)),(cachefile,json.dumps(cache,ensure_ascii=False)),(state,json.dumps(report,indent=2)),(root/'artwork-candidates.json',json.dumps(candidates,indent=2,ensure_ascii=False))]:
   tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(content);tmp.replace(p)
  print(f'Active covers: {report["active_available"]}/{len(albums)}; missing: {len(remaining)}; attempted: {len(attempted)}; cooldown: {report["cooldown"]}',flush=True)
 # Probe known releases before spending a full batch on unavailable providers.
