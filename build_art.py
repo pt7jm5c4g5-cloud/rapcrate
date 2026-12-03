@@ -45,7 +45,7 @@ def save(job):
    im=Image.open(io.BytesIO(b)).convert('RGB');im.thumbnail((320,320));tmp=path(key).with_suffix('.tmp');im.save(tmp,'WEBP',quality=82);tmp.replace(path(key));return key,u
   except Exception:continue
  return key,None
-aliases={134:['Half Blood Bloodluxe','Half Blood / Bloodluxe','Half Blood: Bloodluxe'],181:['In My Lifetime, Vol. 1'],185:['The Blueprint 2: The Gift & The Curse'],201:['War & Peace Vol. 1 (The War Disc)'],202:['War & Peace Vol. 2 (The Peace Disc)'],230:['Extinction Level Event 2: The Wrath of God'],294:['Set the Tone (Guns & Roses)'],410:["Lupe Fiasco's Food & Liquor"],411:["Lupe Fiasco's The Cool"],413:['Food & Liquor II: The Great American Rap Album Pt. 1']}
+aliases={134:['Half Blood (BloodLuxe)','Half Blood Bloodluxe','Half Blood / Bloodluxe','Half Blood: Bloodluxe'],181:['In My Lifetime, Vol. 1'],185:['The Blueprint 2: The Gift & The Curse'],201:['War & Peace Vol. 1 (The War Disc)'],202:['War & Peace Vol. 2 (The Peace Disc)'],230:['Extinction Level Event 2: The Wrath of God'],294:['Set the Tone (Guns & Roses)'],410:["Lupe Fiasco's Food & Liquor"],411:["Lupe Fiasco's The Cool"],413:['Food & Liquor II: The Great American Rap Album Pt. 1']}
 artist_alias={'JAY-Z':['Jay-Z','Jay Z'],'GZA':['GZA/Genius','GZA & DJ Muggs'],'Slayr':['slayr']}
 def match(a,t,artist):
  return title(t) in {title(x) for x in [a['name'],*aliases.get(a['id'],[]),*a.get('aliases',[])]} and norm(artist) in {norm(x) for x in [a['artist'],*artist_alias.get(a['artist'],[]),*a.get('artist_aliases',[])]}
