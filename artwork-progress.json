@@ -7,7 +7,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796321065.2400239
+        "next": 1796322653.6819983
       }
     },
     {
@@ -17,27 +17,7 @@
       "type": "unclassified",
       "retry": {
         "count": 1,
-        "next": 1796320857.2253227
-      }
-    },
-    {
-      "id": "a:214",
-      "artist": "LL Cool J",
-      "title": "G.O.A.T.",
-      "type": "unclassified",
-      "retry": {
-        "count": 1,
-        "next": 1796320924.1910415
-      }
-    },
-    {
-      "id": "a:302",
-      "artist": "GZA",
-      "title": "Words from the Genius",
-      "type": "unclassified",
-      "retry": {
-        "count": 1,
-        "next": 1796320860.442054
+        "next": 1796322720.7924275
       }
     },
     {
@@ -47,7 +27,7 @@
       "type": "unclassified",
       "retry": {
         "count": 1,
-        "next": 1796320918.0216975
+        "next": 1796322736.6518972
       }
     },
     {
@@ -57,7 +37,7 @@
       "type": "unclassified",
       "retry": {
         "count": 1,
-        "next": 1796321068.4506462
+        "next": 1796322653.6924758
       }
     },
     {
@@ -67,17 +47,7 @@
       "type": "unclassified",
       "retry": {
         "count": 1,
-        "next": 1796321058.8384964
-      }
-    },
-    {
-      "id": "a:742",
-      "artist": "Kanye West",
-      "title": "FourFiveSeconds",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321130.6088789
+        "next": 1796322807.3182142
       }
     },
     {
@@ -87,7 +57,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320889.2626584
+        "next": 1796322570.3708124
       }
     },
     {
@@ -97,7 +67,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320892.4399943
+        "next": 1796322583.2853277
       }
     },
     {
@@ -107,27 +77,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796320933.8873427
-      }
-    },
-    {
-      "id": "a:816",
-      "artist": "JID",
-      "title": "Dicaprio",
-      "type": "ep",
-      "retry": {
-        "count": 1,
-        "next": 1796320895.6344259
-      }
-    },
-    {
-      "id": "a:932",
-      "artist": "Travis Scott",
-      "title": "FRANCHISE",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321216.6258674
+        "next": 1796322647.2565367
       }
     },
     {
@@ -137,7 +87,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321222.883139
+        "next": 1796322873.959826
       }
     },
     {
@@ -147,17 +97,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320745.0289526
-      }
-    },
-    {
-      "id": "a:972",
-      "artist": "Gunna",
-      "title": "Sold Out Dates",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321123.672068
+        "next": 1796322403.7354903
       }
     },
     {
@@ -167,7 +107,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321187.7328863
+        "next": 1796322672.7234683
       }
     },
     {
@@ -177,7 +117,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320911.6174195
+        "next": 1796322733.5156765
       }
     },
     {
@@ -187,7 +127,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320918.0173538
+        "next": 1796322634.5601063
       }
     },
     {
@@ -197,7 +137,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321162.1015842
+        "next": 1796322835.8254383
       }
     },
     {
@@ -207,17 +147,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320757.9622245
-      }
-    },
-    {
-      "id": "a:1099",
-      "artist": "Gang Starr",
-      "title": "Full Clip",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321117.2709277
+        "next": 1796322426.115896
       }
     },
     {
@@ -227,17 +157,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320777.1281347
-      }
-    },
-    {
-      "id": "a:1107",
-      "artist": "The Fugees",
-      "title": "Blunted on Reality",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321049.2088232
+        "next": 1796322682.0856404
       }
     },
     {
@@ -247,47 +167,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321055.6268482
-      }
-    },
-    {
-      "id": "a:1175",
-      "artist": "Redman",
-      "title": "Reggie",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321004.3235965
-      }
-    },
-    {
-      "id": "a:1176",
-      "artist": "Redman",
-      "title": "Mudface",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321007.5096953
-      }
-    },
-    {
-      "id": "a:1191",
-      "artist": "8Ball & MJG",
-      "title": "Space Age 4 Eva",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320751.4283721
-      }
-    },
-    {
-      "id": "a:1327",
-      "artist": "A Boogie wit da Hoodie",
-      "title": "Highbridge the Label: The Takeover Vol. 1",
-      "type": "mixtape",
-      "retry": {
-        "count": 1,
-        "next": 1796320754.7515142
+        "next": 1796322804.0005403
       }
     },
     {
@@ -297,7 +177,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320943.4591577
+        "next": 1796322746.4374325
       }
     },
     {
@@ -307,7 +187,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320949.8585663
+        "next": 1796322749.602637
       }
     },
     {
@@ -317,7 +197,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320953.0852356
+        "next": 1796322752.8484733
       }
     },
     {
@@ -327,57 +207,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320956.279515
-      }
-    },
-    {
-      "id": "a:1349",
-      "artist": "NBA YoungBoy",
-      "title": "I Rest My Case",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320959.4691556
-      }
-    },
-    {
-      "id": "a:1350",
-      "artist": "NBA YoungBoy",
-      "title": "Don't Try This at Home",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320962.810288
-      }
-    },
-    {
-      "id": "a:1351",
-      "artist": "NBA YoungBoy",
-      "title": "Richest Opp",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320965.858046
-      }
-    },
-    {
-      "id": "a:1352",
-      "artist": "NBA YoungBoy",
-      "title": "Decided 2",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320969.084772
-      }
-    },
-    {
-      "id": "a:1353",
-      "artist": "NBA YoungBoy",
-      "title": "I Just Got a Lot on My Shoulders",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320972.2709303
+        "next": 1796322755.9008806
       }
     },
     {
@@ -387,7 +217,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796320972.2710133
+        "next": 1796322759.2146873
       }
     },
     {
@@ -397,7 +227,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796320978.6584036
+        "next": 1796322762.4422154
       }
     },
     {
@@ -407,7 +237,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796320981.8778493
+        "next": 1796322765.72953
       }
     },
     {
@@ -417,27 +247,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796320985.0916717
-      }
-    },
-    {
-      "id": "a:1358",
-      "artist": "NBA YoungBoy",
-      "title": "Still Flexin, Still Steppin",
-      "type": "mixtape",
-      "retry": {
-        "count": 1,
-        "next": 1796320988.2668946
-      }
-    },
-    {
-      "id": "a:1359",
-      "artist": "NBA YoungBoy",
-      "title": "38 Baby 2",
-      "type": "mixtape",
-      "retry": {
-        "count": 1,
-        "next": 1796320991.4706378
+        "next": 1796322765.729623
       }
     },
     {
@@ -447,17 +257,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796320994.6717103
-      }
-    },
-    {
-      "id": "a:1361",
-      "artist": "NBA YoungBoy",
-      "title": "Realer 2",
-      "type": "mixtape",
-      "retry": {
-        "count": 1,
-        "next": 1796320997.9198976
+        "next": 1796322772.031738
       }
     },
     {
@@ -467,7 +267,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320831.6247175
+        "next": 1796322493.4928694
       }
     },
     {
@@ -477,7 +277,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320831.629644
+        "next": 1796322500.119679
       }
     },
     {
@@ -487,7 +287,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320838.0056286
+        "next": 1796322506.3551967
       }
     },
     {
@@ -497,7 +297,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320828.393729
+        "next": 1796322483.7460375
       }
     },
     {
@@ -507,47 +307,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320898.8342414
-      }
-    },
-    {
-      "id": "a:1427",
-      "artist": "JPEGMAFIA & Danny Brown",
-      "title": "SCARING THE HOES: DLC PACK",
-      "type": "ep",
-      "retry": {
-        "count": 1,
-        "next": 1796320902.0174074
-      }
-    },
-    {
-      "id": "a:1476",
-      "artist": "Mick Jenkins",
-      "title": "or more",
-      "type": "ep",
-      "retry": {
-        "count": 1,
-        "next": 1796320943.4590707
-      }
-    },
-    {
-      "id": "a:1507",
-      "artist": "Boldy James",
-      "title": "Fair Exchange No Robbery",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320809.1398046
-      }
-    },
-    {
-      "id": "a:1508",
-      "artist": "Boldy James",
-      "title": "Penalty of Leadership",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320809.1398916
+        "next": 1796322592.9393096
       }
     },
     {
@@ -557,17 +317,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320937.36766
-      }
-    },
-    {
-      "id": "a:1513",
-      "artist": "Mach-Hommy",
-      "title": "Balens Cho",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320940.2851217
+        "next": 1796322743.1483333
       }
     },
     {
@@ -577,7 +327,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320838.005711
+        "next": 1796322714.3283036
       }
     },
     {
@@ -587,17 +337,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320844.4179285
-      }
-    },
-    {
-      "id": "a:1517",
-      "artist": "Freddie Gibbs & Madlib",
-      "title": "Bandana",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320850.8130493
+        "next": 1796322525.6486802
       }
     },
     {
@@ -607,27 +347,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320853.9898422
-      }
-    },
-    {
-      "id": "a:1519",
-      "artist": "The Alchemist",
-      "title": "1st Infantry",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321046.0636067
-      }
-    },
-    {
-      "id": "a:1525",
-      "artist": "Action Bronson",
-      "title": "Well-Done",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320764.3293245
+        "next": 1796322717.4730341
       }
     },
     {
@@ -637,17 +357,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796320844.4178376
-      }
-    },
-    {
-      "id": "a:1560",
-      "artist": "A$AP Ferg",
-      "title": "Ferg Forever",
-      "type": "mixtape",
-      "retry": {
-        "count": 1,
-        "next": 1796320761.1215487
+        "next": 1796322506.3552742
       }
     },
     {
@@ -657,27 +367,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320911.6112454
-      }
-    },
-    {
-      "id": "a:1648",
-      "artist": "Megan Thee Stallion",
-      "title": "Hot Girl Summer",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321155.6702704
-      }
-    },
-    {
-      "id": "a:1707",
-      "artist": "Baby Keem",
-      "title": "Hooligan",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321085.3006804
+        "next": 1796322621.6632962
       }
     },
     {
@@ -687,7 +377,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320905.2457097
+        "next": 1796322602.4358747
       }
     },
     {
@@ -697,7 +387,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320908.7445667
+        "next": 1796322612.0903237
       }
     },
     {
@@ -707,7 +397,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796321020.3097723
+        "next": 1796322784.8068116
       }
     },
     {
@@ -717,7 +407,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320860.4421415
+        "next": 1796322535.170638
       }
     },
     {
@@ -727,7 +417,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320866.8341897
+        "next": 1796322541.5989351
       }
     },
     {
@@ -737,7 +427,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320870.02866
+        "next": 1796322551.1897633
       }
     },
     {
@@ -747,7 +437,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320870.0287454
+        "next": 1796322557.6312232
       }
     },
     {
@@ -757,7 +447,7 @@
       "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796320876.4192398
+        "next": 1796322557.6313062
       }
     },
     {
@@ -767,37 +457,7 @@
       "type": "mixtape",
       "retry": {
         "count": 1,
-        "next": 1796321020.3098595
-      }
-    },
-    {
-      "id": "a:1793",
-      "artist": "SpaceGhostPurrp",
-      "title": "God of Black",
-      "type": "mixtape",
-      "retry": {
-        "count": 1,
-        "next": 1796321026.8308845
-      }
-    },
-    {
-      "id": "a:1885",
-      "artist": "Little Simz",
-      "title": "Gorilla",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321142.930691
-      }
-    },
-    {
-      "id": "a:1949",
-      "artist": "Nettspend",
-      "title": "Skipping Class",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321162.1016824
+        "next": 1796322788.0175195
       }
     },
     {
@@ -807,7 +467,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321081.218323
+        "next": 1796322816.2639694
       }
     },
     {
@@ -817,7 +477,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321036.4086907
+        "next": 1796322791.2558885
       }
     },
     {
@@ -827,7 +487,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321036.4087782
+        "next": 1796322791.2559836
       }
     },
     {
@@ -837,7 +497,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321042.8120768
+        "next": 1796322797.713857
       }
     },
     {
@@ -847,7 +507,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320767.523456
+        "next": 1796322678.946876
       }
     },
     {
@@ -857,7 +517,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320770.7184613
+        "next": 1796322682.0855474
       }
     },
     {
@@ -867,7 +527,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320876.4193316
+        "next": 1796322723.883613
       }
     },
     {
@@ -877,7 +537,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320882.844454
+        "next": 1796322727.0365598
       }
     },
     {
@@ -887,17 +547,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320886.0211225
-      }
-    },
-    {
-      "id": "a:2053",
-      "artist": "Tony Shhnow",
-      "title": "Black Billionaire",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321058.8385894
+        "next": 1796322730.2768335
       }
     },
     {
@@ -907,27 +557,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320818.7835293
-      }
-    },
-    {
-      "id": "a:2062",
-      "artist": "BoofPaxkMooky",
-      "title": "In the Field",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320821.9686682
-      }
-    },
-    {
-      "id": "a:2063",
-      "artist": "BoofPaxkMooky",
-      "title": "The Truth",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320825.191791
+        "next": 1796322711.1506758
       }
     },
     {
@@ -937,27 +567,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320930.6918175
-      }
-    },
-    {
-      "id": "a:2139",
-      "artist": "Bladee",
-      "title": "Trash Island",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320805.9446795
-      }
-    },
-    {
-      "id": "a:2169",
-      "artist": "Yung Lean",
-      "title": "Sugar World",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321085.3006003
+        "next": 1796322736.6519933
       }
     },
     {
@@ -967,7 +577,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321222.8833194
+        "next": 1796322675.7540224
       }
     },
     {
@@ -977,7 +587,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320783.5428455
+        "next": 1796322426.1159818
       }
     },
     {
@@ -987,7 +597,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320786.718581
+        "next": 1796322442.2604325
       }
     },
     {
@@ -997,7 +607,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320789.9452605
+        "next": 1796322448.5958517
       }
     },
     {
@@ -1007,7 +617,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320793.1290789
+        "next": 1796322454.957102
       }
     },
     {
@@ -1017,7 +627,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320793.1291692
+        "next": 1796322454.9571993
       }
     },
     {
@@ -1027,7 +637,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320799.5373938
+        "next": 1796322471.0139046
       }
     },
     {
@@ -1037,47 +647,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320802.921448
-      }
-    },
-    {
-      "id": "a:2239",
-      "artist": "Lil Peep",
-      "title": "Falling Down",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321136.5225143
-      }
-    },
-    {
-      "id": "a:2262",
-      "artist": "Xavier Wulf",
-      "title": "BSS3",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321078.332648
-      }
-    },
-    {
-      "id": "a:2274",
-      "artist": "Bones",
-      "title": "PP2",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320815.5415838
-      }
-    },
-    {
-      "id": "a:2304",
-      "artist": "fakemink",
-      "title": "LV Sandals",
-      "type": "single",
-      "retry": {
-        "count": 1,
-        "next": 1796321110.9143143
+        "next": 1796322471.022046
       }
     },
     {
@@ -1087,17 +657,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321017.1197457
-      }
-    },
-    {
-      "id": "a:2342",
-      "artist": "Baby Kia",
-      "title": "Hell Can Wait",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796320773.9073217
+        "next": 1796322781.615561
       }
     },
     {
@@ -1107,17 +667,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321046.0635247
-      }
-    },
-    {
-      "id": "a:2396",
-      "artist": "UnoTheActivist",
-      "title": "For Christ Sake",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321071.621758
+        "next": 1796322800.9810631
       }
     },
     {
@@ -1127,27 +677,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321075.3216724
-      }
-    },
-    {
-      "id": "a:2414",
-      "artist": "SpaceGhostPurrp",
-      "title": "BMW",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321026.8309705
-      }
-    },
-    {
-      "id": "a:2415",
-      "artist": "SpaceGhostPurrp",
-      "title": "Dark Angels",
-      "type": "album",
-      "retry": {
-        "count": 1,
-        "next": 1796321030.0226178
+        "next": 1796322807.3182933
       }
     },
     {
@@ -1157,7 +687,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796320780.3569858
+        "next": 1796322694.8268957
       }
     },
     {
@@ -1167,7 +697,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321149.321328
+        "next": 1796322835.8253381
       }
     },
     {
@@ -1177,7 +707,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321098.073354
+        "next": 1796322822.7249227
       }
     },
     {
@@ -1187,7 +717,7 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321010.7407036
+        "next": 1796322775.2454824
       }
     },
     {
@@ -1197,7 +727,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321174.860312
+        "next": 1796322848.5283008
       }
     },
     {
@@ -1207,7 +737,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321194.0798047
+        "next": 1796322867.7018437
       }
     },
     {
@@ -1217,7 +747,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321182.0196502
+        "next": 1796322854.8092942
       }
     },
     {
@@ -1227,7 +757,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321210.111201
+        "next": 1796322873.9595118
       }
     },
     {
@@ -1237,7 +767,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321098.0734432
+        "next": 1796322822.7250025
       }
     },
     {
@@ -1247,7 +777,7 @@
       "type": "single",
       "retry": {
         "count": 1,
-        "next": 1796321194.0796857
+        "next": 1796322861.0283184
       }
     },
     {
@@ -1257,440 +787,50 @@
       "type": "album",
       "retry": {
         "count": 1,
-        "next": 1796321013.9232342
+        "next": 1796322778.4700563
       }
     },
     {
-      "id": "a:2562",
-      "artist": "Playboi Carti",
-      "title": "Whole Lotta Red (V2) [Sessions]",
-      "type": "album",
+      "id": "a:2569",
+      "artist": "bleood",
+      "title": "kill or b killd",
+      "type": "ep",
       "retry": {
         "count": 1,
-        "next": 1796321001.1433425
+        "next": 1796322701.536278
+      }
+    },
+    {
+      "id": "a:2570",
+      "artist": "bleood",
+      "title": "Vampire Jesters",
+      "type": "ep",
+      "retry": {
+        "count": 1,
+        "next": 1796322701.536392
+      }
+    },
+    {
+      "id": "a:2571",
+      "artist": "bleood",
+      "title": "you dont need your skin",
+      "type": "ep",
+      "retry": {
+        "count": 1,
+        "next": 1796322707.937065
       }
     }
   ],
-  "engine": "5.1",
-  "provider_errors": [
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "503"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ],
-    [
-      "musicbrainz.org",
-      "API failure"
-    ]
-  ],
-  "available": 1589,
-  "active_available": 1433,
-  "active_total": 1560,
-  "active_missing": 127,
-  "attempted": 137,
+  "engine": "5.2",
+  "provider_errors": [],
+  "available": 1597,
+  "active_available": 1441,
+  "active_total": 1523,
+  "active_missing": 82,
+  "attempted": 90,
   "failed": [
     "a:970",
-    "a:1191",
-    "a:1327",
     "a:1070",
-    "a:1560",
-    "a:1525",
-    "a:1996",
-    "a:1997",
-    "a:2342",
-    "a:1104",
-    "a:2421",
     "a:2192",
     "a:2194",
     "a:2195",
@@ -1698,629 +838,411 @@
     "a:2197",
     "a:2198",
     "a:2199",
-    "a:2139",
-    "a:1507",
-    "a:1508",
-    "a:2274",
-    "a:2061",
-    "a:2062",
-    "a:2063",
     "a:1415",
     "a:1385",
     "a:1391",
     "a:1414",
-    "a:1515",
     "a:1534",
     "a:1516",
-    "a:1517",
-    "a:1518",
-    "a:161",
-    "a:302",
     "a:1751",
     "a:1752",
     "a:1753",
     "a:1754",
     "a:1755",
-    "a:2019",
-    "a:2021",
-    "a:2022",
     "a:793",
     "a:794",
-    "a:816",
     "a:1426",
-    "a:1427",
     "a:1731",
     "a:1732",
     "a:1599",
-    "a:1008",
     "a:1029",
-    "a:345",
-    "a:214",
-    "a:2074",
     "a:808",
+    "a:76",
+    "a:701",
+    "a:1001",
+    "a:2171",
+    "a:1996",
+    "a:1997",
+    "a:1104",
+    "a:2421",
+    "a:2569",
+    "a:2570",
+    "a:2571",
+    "a:2061",
+    "a:1515",
+    "a:1518",
+    "a:161",
+    "a:2019",
+    "a:2021",
+    "a:2022",
+    "a:1008",
+    "a:345",
+    "a:2074",
     "a:1510",
-    "a:1513",
-    "a:1476",
     "a:1345",
     "a:1346",
     "a:1347",
     "a:1348",
-    "a:1349",
-    "a:1350",
-    "a:1351",
-    "a:1352",
-    "a:1353",
     "a:1354",
     "a:1355",
     "a:1356",
     "a:1357",
-    "a:1358",
-    "a:1359",
     "a:1360",
-    "a:1361",
-    "a:2562",
-    "a:1175",
-    "a:1176",
     "a:2462",
     "a:2553",
     "a:2328",
     "a:1743",
     "a:1792",
-    "a:1793",
-    "a:2414",
-    "a:2415",
     "a:1977",
     "a:1978",
     "a:1979",
     "a:2374",
-    "a:1519",
-    "a:1107",
     "a:1108",
     "a:704",
-    "a:2053",
-    "a:76",
-    "a:701",
-    "a:2396",
     "a:2399",
-    "a:2262",
     "a:1954",
-    "a:2169",
-    "a:1707",
     "a:2434",
     "a:2516",
-    "a:2304",
-    "a:1099",
-    "a:972",
-    "a:742",
-    "a:2239",
-    "a:1885",
     "a:2431",
-    "a:1648",
     "a:1050",
-    "a:1949",
     "a:2468",
     "a:2509",
-    "a:1001",
     "a:2535",
     "a:2507",
     "a:2514",
-    "a:932",
-    "a:952",
-    "a:2171"
+    "a:952"
   ],
   "unattempted": 0,
-  "cooldown": 127,
+  "cooldown": 82,
   "retry": {
     "a:970": {
       "count": 1,
-      "next": 1796320745.0289526
-    },
-    "a:1191": {
-      "count": 1,
-      "next": 1796320751.4283721
-    },
-    "a:1327": {
-      "count": 1,
-      "next": 1796320754.7515142
+      "next": 1796322403.7354903
     },
     "a:1070": {
       "count": 1,
-      "next": 1796320757.9622245
-    },
-    "a:1560": {
-      "count": 1,
-      "next": 1796320761.1215487
-    },
-    "a:1525": {
-      "count": 1,
-      "next": 1796320764.3293245
-    },
-    "a:1996": {
-      "count": 1,
-      "next": 1796320767.523456
-    },
-    "a:1997": {
-      "count": 1,
-      "next": 1796320770.7184613
-    },
-    "a:2342": {
-      "count": 1,
-      "next": 1796320773.9073217
-    },
-    "a:1104": {
-      "count": 1,
-      "next": 1796320777.1281347
-    },
-    "a:2421": {
-      "count": 1,
-      "next": 1796320780.3569858
+      "next": 1796322426.115896
     },
     "a:2192": {
       "count": 1,
-      "next": 1796320783.5428455
+      "next": 1796322426.1159818
     },
     "a:2194": {
       "count": 1,
-      "next": 1796320786.718581
+      "next": 1796322442.2604325
     },
     "a:2195": {
       "count": 1,
-      "next": 1796320789.9452605
+      "next": 1796322448.5958517
     },
     "a:2196": {
       "count": 1,
-      "next": 1796320793.1290789
+      "next": 1796322454.957102
     },
     "a:2197": {
       "count": 1,
-      "next": 1796320793.1291692
+      "next": 1796322454.9571993
     },
     "a:2198": {
       "count": 1,
-      "next": 1796320799.5373938
+      "next": 1796322471.0139046
     },
     "a:2199": {
       "count": 1,
-      "next": 1796320802.921448
-    },
-    "a:2139": {
-      "count": 1,
-      "next": 1796320805.9446795
-    },
-    "a:1507": {
-      "count": 1,
-      "next": 1796320809.1398046
-    },
-    "a:1508": {
-      "count": 1,
-      "next": 1796320809.1398916
-    },
-    "a:2274": {
-      "count": 1,
-      "next": 1796320815.5415838
-    },
-    "a:2061": {
-      "count": 1,
-      "next": 1796320818.7835293
-    },
-    "a:2062": {
-      "count": 1,
-      "next": 1796320821.9686682
-    },
-    "a:2063": {
-      "count": 1,
-      "next": 1796320825.191791
+      "next": 1796322471.022046
     },
     "a:1415": {
       "count": 1,
-      "next": 1796320828.393729
+      "next": 1796322483.7460375
     },
     "a:1385": {
       "count": 1,
-      "next": 1796320831.6247175
+      "next": 1796322493.4928694
     },
     "a:1391": {
       "count": 1,
-      "next": 1796320831.629644
+      "next": 1796322500.119679
     },
     "a:1414": {
       "count": 1,
-      "next": 1796320838.0056286
-    },
-    "a:1515": {
-      "count": 1,
-      "next": 1796320838.005711
+      "next": 1796322506.3551967
     },
     "a:1534": {
       "count": 1,
-      "next": 1796320844.4178376
+      "next": 1796322506.3552742
     },
     "a:1516": {
       "count": 1,
-      "next": 1796320844.4179285
-    },
-    "a:1517": {
-      "count": 1,
-      "next": 1796320850.8130493
-    },
-    "a:1518": {
-      "count": 1,
-      "next": 1796320853.9898422
-    },
-    "a:161": {
-      "count": 1,
-      "next": 1796320857.2253227
-    },
-    "a:302": {
-      "count": 1,
-      "next": 1796320860.442054
+      "next": 1796322525.6486802
     },
     "a:1751": {
       "count": 1,
-      "next": 1796320860.4421415
+      "next": 1796322535.170638
     },
     "a:1752": {
       "count": 1,
-      "next": 1796320866.8341897
+      "next": 1796322541.5989351
     },
     "a:1753": {
       "count": 1,
-      "next": 1796320870.02866
+      "next": 1796322551.1897633
     },
     "a:1754": {
       "count": 1,
-      "next": 1796320870.0287454
+      "next": 1796322557.6312232
     },
     "a:1755": {
       "count": 1,
-      "next": 1796320876.4192398
-    },
-    "a:2019": {
-      "count": 1,
-      "next": 1796320876.4193316
-    },
-    "a:2021": {
-      "count": 1,
-      "next": 1796320882.844454
-    },
-    "a:2022": {
-      "count": 1,
-      "next": 1796320886.0211225
+      "next": 1796322557.6313062
     },
     "a:793": {
       "count": 1,
-      "next": 1796320889.2626584
+      "next": 1796322570.3708124
     },
     "a:794": {
       "count": 1,
-      "next": 1796320892.4399943
-    },
-    "a:816": {
-      "count": 1,
-      "next": 1796320895.6344259
+      "next": 1796322583.2853277
     },
     "a:1426": {
       "count": 1,
-      "next": 1796320898.8342414
-    },
-    "a:1427": {
-      "count": 1,
-      "next": 1796320902.0174074
+      "next": 1796322592.9393096
     },
     "a:1731": {
       "count": 1,
-      "next": 1796320905.2457097
+      "next": 1796322602.4358747
     },
     "a:1732": {
       "count": 1,
-      "next": 1796320908.7445667
+      "next": 1796322612.0903237
     },
     "a:1599": {
       "count": 1,
-      "next": 1796320911.6112454
-    },
-    "a:1008": {
-      "count": 1,
-      "next": 1796320911.6174195
+      "next": 1796322621.6632962
     },
     "a:1029": {
       "count": 1,
-      "next": 1796320918.0173538
-    },
-    "a:345": {
-      "count": 1,
-      "next": 1796320918.0216975
-    },
-    "a:214": {
-      "count": 1,
-      "next": 1796320924.1910415
-    },
-    "a:2074": {
-      "count": 1,
-      "next": 1796320930.6918175
+      "next": 1796322634.5601063
     },
     "a:808": {
       "count": 1,
-      "next": 1796320933.8873427
-    },
-    "a:1510": {
-      "count": 1,
-      "next": 1796320937.36766
-    },
-    "a:1513": {
-      "count": 1,
-      "next": 1796320940.2851217
-    },
-    "a:1476": {
-      "count": 1,
-      "next": 1796320943.4590707
-    },
-    "a:1345": {
-      "count": 1,
-      "next": 1796320943.4591577
-    },
-    "a:1346": {
-      "count": 1,
-      "next": 1796320949.8585663
-    },
-    "a:1347": {
-      "count": 1,
-      "next": 1796320953.0852356
-    },
-    "a:1348": {
-      "count": 1,
-      "next": 1796320956.279515
-    },
-    "a:1349": {
-      "count": 1,
-      "next": 1796320959.4691556
-    },
-    "a:1350": {
-      "count": 1,
-      "next": 1796320962.810288
-    },
-    "a:1351": {
-      "count": 1,
-      "next": 1796320965.858046
-    },
-    "a:1352": {
-      "count": 1,
-      "next": 1796320969.084772
-    },
-    "a:1353": {
-      "count": 1,
-      "next": 1796320972.2709303
-    },
-    "a:1354": {
-      "count": 1,
-      "next": 1796320972.2710133
-    },
-    "a:1355": {
-      "count": 1,
-      "next": 1796320978.6584036
-    },
-    "a:1356": {
-      "count": 1,
-      "next": 1796320981.8778493
-    },
-    "a:1357": {
-      "count": 1,
-      "next": 1796320985.0916717
-    },
-    "a:1358": {
-      "count": 1,
-      "next": 1796320988.2668946
-    },
-    "a:1359": {
-      "count": 1,
-      "next": 1796320991.4706378
-    },
-    "a:1360": {
-      "count": 1,
-      "next": 1796320994.6717103
-    },
-    "a:1361": {
-      "count": 1,
-      "next": 1796320997.9198976
-    },
-    "a:2562": {
-      "count": 1,
-      "next": 1796321001.1433425
-    },
-    "a:1175": {
-      "count": 1,
-      "next": 1796321004.3235965
-    },
-    "a:1176": {
-      "count": 1,
-      "next": 1796321007.5096953
-    },
-    "a:2462": {
-      "count": 1,
-      "next": 1796321010.7407036
-    },
-    "a:2553": {
-      "count": 1,
-      "next": 1796321013.9232342
-    },
-    "a:2328": {
-      "count": 1,
-      "next": 1796321017.1197457
-    },
-    "a:1743": {
-      "count": 1,
-      "next": 1796321020.3097723
-    },
-    "a:1792": {
-      "count": 1,
-      "next": 1796321020.3098595
-    },
-    "a:1793": {
-      "count": 1,
-      "next": 1796321026.8308845
-    },
-    "a:2414": {
-      "count": 1,
-      "next": 1796321026.8309705
-    },
-    "a:2415": {
-      "count": 1,
-      "next": 1796321030.0226178
-    },
-    "a:1977": {
-      "count": 1,
-      "next": 1796321036.4086907
-    },
-    "a:1978": {
-      "count": 1,
-      "next": 1796321036.4087782
-    },
-    "a:1979": {
-      "count": 1,
-      "next": 1796321042.8120768
-    },
-    "a:2374": {
-      "count": 1,
-      "next": 1796321046.0635247
-    },
-    "a:1519": {
-      "count": 1,
-      "next": 1796321046.0636067
-    },
-    "a:1107": {
-      "count": 1,
-      "next": 1796321049.2088232
-    },
-    "a:1108": {
-      "count": 1,
-      "next": 1796321055.6268482
-    },
-    "a:704": {
-      "count": 1,
-      "next": 1796321058.8384964
-    },
-    "a:2053": {
-      "count": 1,
-      "next": 1796321058.8385894
+      "next": 1796322647.2565367
     },
     "a:76": {
       "count": 1,
-      "next": 1796321065.2400239
+      "next": 1796322653.6819983
     },
     "a:701": {
       "count": 1,
-      "next": 1796321068.4506462
-    },
-    "a:2396": {
-      "count": 1,
-      "next": 1796321071.621758
-    },
-    "a:2399": {
-      "count": 1,
-      "next": 1796321075.3216724
-    },
-    "a:2262": {
-      "count": 1,
-      "next": 1796321078.332648
-    },
-    "a:1954": {
-      "count": 1,
-      "next": 1796321081.218323
-    },
-    "a:2169": {
-      "count": 1,
-      "next": 1796321085.3006003
-    },
-    "a:1707": {
-      "count": 1,
-      "next": 1796321085.3006804
-    },
-    "a:2434": {
-      "count": 1,
-      "next": 1796321098.073354
-    },
-    "a:2516": {
-      "count": 1,
-      "next": 1796321098.0734432
-    },
-    "a:2304": {
-      "count": 1,
-      "next": 1796321110.9143143
-    },
-    "a:1099": {
-      "count": 1,
-      "next": 1796321117.2709277
-    },
-    "a:972": {
-      "count": 1,
-      "next": 1796321123.672068
-    },
-    "a:742": {
-      "count": 1,
-      "next": 1796321130.6088789
-    },
-    "a:2239": {
-      "count": 1,
-      "next": 1796321136.5225143
-    },
-    "a:1885": {
-      "count": 1,
-      "next": 1796321142.930691
-    },
-    "a:2431": {
-      "count": 1,
-      "next": 1796321149.321328
-    },
-    "a:1648": {
-      "count": 1,
-      "next": 1796321155.6702704
-    },
-    "a:1050": {
-      "count": 1,
-      "next": 1796321162.1015842
-    },
-    "a:1949": {
-      "count": 1,
-      "next": 1796321162.1016824
-    },
-    "a:2468": {
-      "count": 1,
-      "next": 1796321174.860312
-    },
-    "a:2509": {
-      "count": 1,
-      "next": 1796321182.0196502
+      "next": 1796322653.6924758
     },
     "a:1001": {
       "count": 1,
-      "next": 1796321187.7328863
-    },
-    "a:2535": {
-      "count": 1,
-      "next": 1796321194.0796857
-    },
-    "a:2507": {
-      "count": 1,
-      "next": 1796321194.0798047
-    },
-    "a:2514": {
-      "count": 1,
-      "next": 1796321210.111201
-    },
-    "a:932": {
-      "count": 1,
-      "next": 1796321216.6258674
-    },
-    "a:952": {
-      "count": 1,
-      "next": 1796321222.883139
+      "next": 1796322672.7234683
     },
     "a:2171": {
       "count": 1,
-      "next": 1796321222.8833194
+      "next": 1796322675.7540224
+    },
+    "a:1996": {
+      "count": 1,
+      "next": 1796322678.946876
+    },
+    "a:1997": {
+      "count": 1,
+      "next": 1796322682.0855474
+    },
+    "a:1104": {
+      "count": 1,
+      "next": 1796322682.0856404
+    },
+    "a:2421": {
+      "count": 1,
+      "next": 1796322694.8268957
+    },
+    "a:2569": {
+      "count": 1,
+      "next": 1796322701.536278
+    },
+    "a:2570": {
+      "count": 1,
+      "next": 1796322701.536392
+    },
+    "a:2571": {
+      "count": 1,
+      "next": 1796322707.937065
+    },
+    "a:2061": {
+      "count": 1,
+      "next": 1796322711.1506758
+    },
+    "a:1515": {
+      "count": 1,
+      "next": 1796322714.3283036
+    },
+    "a:1518": {
+      "count": 1,
+      "next": 1796322717.4730341
+    },
+    "a:161": {
+      "count": 1,
+      "next": 1796322720.7924275
+    },
+    "a:2019": {
+      "count": 1,
+      "next": 1796322723.883613
+    },
+    "a:2021": {
+      "count": 1,
+      "next": 1796322727.0365598
+    },
+    "a:2022": {
+      "count": 1,
+      "next": 1796322730.2768335
+    },
+    "a:1008": {
+      "count": 1,
+      "next": 1796322733.5156765
+    },
+    "a:345": {
+      "count": 1,
+      "next": 1796322736.6518972
+    },
+    "a:2074": {
+      "count": 1,
+      "next": 1796322736.6519933
+    },
+    "a:1510": {
+      "count": 1,
+      "next": 1796322743.1483333
+    },
+    "a:1345": {
+      "count": 1,
+      "next": 1796322746.4374325
+    },
+    "a:1346": {
+      "count": 1,
+      "next": 1796322749.602637
+    },
+    "a:1347": {
+      "count": 1,
+      "next": 1796322752.8484733
+    },
+    "a:1348": {
+      "count": 1,
+      "next": 1796322755.9008806
+    },
+    "a:1354": {
+      "count": 1,
+      "next": 1796322759.2146873
+    },
+    "a:1355": {
+      "count": 1,
+      "next": 1796322762.4422154
+    },
+    "a:1356": {
+      "count": 1,
+      "next": 1796322765.72953
+    },
+    "a:1357": {
+      "count": 1,
+      "next": 1796322765.729623
+    },
+    "a:1360": {
+      "count": 1,
+      "next": 1796322772.031738
+    },
+    "a:2462": {
+      "count": 1,
+      "next": 1796322775.2454824
+    },
+    "a:2553": {
+      "count": 1,
+      "next": 1796322778.4700563
+    },
+    "a:2328": {
+      "count": 1,
+      "next": 1796322781.615561
+    },
+    "a:1743": {
+      "count": 1,
+      "next": 1796322784.8068116
+    },
+    "a:1792": {
+      "count": 1,
+      "next": 1796322788.0175195
+    },
+    "a:1977": {
+      "count": 1,
+      "next": 1796322791.2558885
+    },
+    "a:1978": {
+      "count": 1,
+      "next": 1796322791.2559836
+    },
+    "a:1979": {
+      "count": 1,
+      "next": 1796322797.713857
+    },
+    "a:2374": {
+      "count": 1,
+      "next": 1796322800.9810631
+    },
+    "a:1108": {
+      "count": 1,
+      "next": 1796322804.0005403
+    },
+    "a:704": {
+      "count": 1,
+      "next": 1796322807.3182142
+    },
+    "a:2399": {
+      "count": 1,
+      "next": 1796322807.3182933
+    },
+    "a:1954": {
+      "count": 1,
+      "next": 1796322816.2639694
+    },
+    "a:2434": {
+      "count": 1,
+      "next": 1796322822.7249227
+    },
+    "a:2516": {
+      "count": 1,
+      "next": 1796322822.7250025
+    },
+    "a:2431": {
+      "count": 1,
+      "next": 1796322835.8253381
+    },
+    "a:1050": {
+      "count": 1,
+      "next": 1796322835.8254383
+    },
+    "a:2468": {
+      "count": 1,
+      "next": 1796322848.5283008
+    },
+    "a:2509": {
+      "count": 1,
+      "next": 1796322854.8092942
+    },
+    "a:2535": {
+      "count": 1,
+      "next": 1796322861.0283184
+    },
+    "a:2507": {
+      "count": 1,
+      "next": 1796322867.7018437
+    },
+    "a:2514": {
+      "count": 1,
+      "next": 1796322873.9595118
+    },
+    "a:952": {
+      "count": 1,
+      "next": 1796322873.959826
     }
   },
-  "provider_cooldowns": {
-    "musicbrainz.org": 1796300078.332396
-  }
+  "provider_cooldowns": {}
 }
