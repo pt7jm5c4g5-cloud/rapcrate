@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from PIL import Image
 root=pathlib.Path(__file__).parent
 out=root/'img';out.mkdir(exist_ok=True)
-data=json.loads((root/'catalog.json').read_text()); albums=data['albums']
+data=json.loads((root/'catalog.json').read_text()); albums=[a for a in data['albums'] if not a.get('retired')]
 cachefile=root/'artwork-cache.json'
 def load(p,default):
  try:return json.loads(p.read_text())
