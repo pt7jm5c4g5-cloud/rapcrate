@@ -14,8 +14,12 @@ import threading
 lock=threading.Lock()
 retryfile=root/'artwork-progress.json'
 old=load(retryfile,{})
-retry=old.get('retry',{})
+retry=old.get('retry',{}) if old.get('engine')=='4.2' else {}
 blocked.update({k:v for k,v in old.get('provider_cooldowns',{}).items() if v>time.time()})
+errors=[]
+healthy=set()
+provider_failures={}
+print('Artwork Engine 4.2 — diagnostic build',flush=True)
 def norm(s):
  s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower().replace('$','s')
  return re.sub(r'[^a-z0-9]','',s)
@@ -24,25 +28,34 @@ def title(s):
 def get(url,api=False):
  host=urllib.parse.urlsplit(url).netloc
  with lock:
-  if time.time()<blocked.get(host,0):return None
+  if time.time()<blocked.get(host,0):
+   print('COOLDOWN',host,flush=True);return None
   interval=3.2 if api else 0.25
   time.sleep(max(0,interval-(time.monotonic()-last.get(host,0))))
   last[host]=time.monotonic()
  try:
-  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'RapCrateArtwork/3.0 (personal fan project)'}),timeout=8) as r:return r.read(12000000)
+  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'RapCrateArtwork/3.0 (personal fan project)'}),timeout=15) as r:return r.read(12000000)
  except urllib.error.HTTPError as e:
-  print('HTTP',e.code,host,flush=True)
-  if e.code==503:
+  print('HTTP',e.code,host,str(e.reason),flush=True);errors.append((host,str(e.code)))
+  if e.code in (401,403,503):
    blocked[host]=time.time()+600
    print('Pausing unavailable provider:',host,flush=True)
   if e.code==429:
    retry=e.headers.get('Retry-After','900');blocked[host]=time.time()+max(60,int(retry) if retry.isdigit() else 900)
- except Exception as e:print(host,type(e).__name__,flush=True)
+ except Exception as e:
+  print('NETWORK ERROR',host,type(e).__name__,str(e),flush=True);errors.append((host,str(e)))
  return None
 def api(url,params):
  b=get(url+'?'+urllib.parse.urlencode(params),True)
- try:return json.loads(b) if b else None
- except ValueError:return None
+ try:
+  j=json.loads(b) if b else None
+  host=urllib.parse.urlsplit(url).netloc
+  if not isinstance(j,dict) or j.get('error'):
+   print('API ERROR',host,str(j.get('error') if isinstance(j,dict) else 'no response'),flush=True);errors.append((host,'API failure'));return None
+  print('API OK',host,'results:',len(j.get('results',j.get('data',j.get('release-groups',[])))),flush=True)
+  healthy.add(host);return j
+ except ValueError:
+  print('INVALID JSON',url,flush=True);errors.append((url,'invalid JSON'));return None
 def path(key):return out/(re.sub(r'[^a-zA-Z0-9_-]','_',key)+'.webp')
 def save(job):
  key,urls=job
@@ -51,7 +64,7 @@ def save(job):
    b=get(u)
    if not b:continue
    im=Image.open(io.BytesIO(b)).convert('RGB');im.thumbnail((320,320));tmp=path(key).with_suffix('.tmp');im.save(tmp,'WEBP',quality=82);tmp.replace(path(key));return key,u
-  except Exception:continue
+  except Exception as e:print('IMAGE ERROR',key,type(e).__name__,str(e),flush=True);continue
  return key,None
 aliases={134:['Half Blood (BloodLuxe)','Half Blood Bloodluxe','Half Blood / Bloodluxe','Half Blood: Bloodluxe'],181:['In My Lifetime, Vol. 1'],185:['The Blueprint 2: The Gift & The Curse'],201:['War & Peace Vol. 1 (The War Disc)'],202:['War & Peace Vol. 2 (The Peace Disc)'],230:['Extinction Level Event 2: The Wrath of God'],294:['Set the Tone (Guns & Roses)'],410:["Lupe Fiasco's Food & Liquor"],411:["Lupe Fiasco's The Cool"],413:['Food & Liquor II: The Great American Rap Album Pt. 1']}
 artist_alias={'JAY-Z':['Jay-Z','Jay Z'],'GZA':['GZA/Genius','GZA & DJ Muggs'],'Slayr':['slayr']}
@@ -75,7 +88,7 @@ def resolve(a):
  k='a:'+str(a['id']); direct=overrides.get(k) or a.get('artwork_url')
  if direct:return [direct] if isinstance(direct,str) else direct
  if cache.get(k):return [cache[k]]
- urls=apple(discography(a['artist']),a)
+ urls=apple(cache.get('artist:'+a['artist'],[]),a)
  if urls:return urls
  term=a['artist']+' '+(aliases[134][0] if a['id']==134 else a['name'])
  j=api('https://itunes.apple.com/search',{'term':term,'entity':'album','limit':30,'country':'US'}) or {}
@@ -88,7 +101,7 @@ def resolve(a):
   j=api('https://itunes.apple.com/search',{'term':term,'entity':'song','limit':30,'country':'US'}) or {}
   urls=[x['artworkUrl100'].replace('100x100','300x300') for x in j.get('results',[]) if x.get('artworkUrl100') and x.get('trackCount')==1 and match(a,x.get('trackName',''),x.get('artistName','')) and title(x.get('collectionName',''))==title(a['name'])]
   if urls:return urls
- if os.getenv('MUSICBRAINZ','0')!='1':return []
+ if os.getenv('MUSICBRAINZ','1')!='1':return []
  j=api('https://musicbrainz.org/ws/2/release-group/',{'query':f'releasegroup:"{a["name"]}" AND artist:"{a["artist"]}"','fmt':'json','limit':10}) or {}
  return ['https://coverartarchive.org/release-group/'+x['id']+'/front-250' for x in j.get('release-groups',[]) if any(match(a,x.get('title',''),y.get('name','')) for y in x.get('artist-credit',[]))]
 state=root/'artwork-progress.json'
@@ -103,10 +116,20 @@ def checkpoint():
  remaining=[key(a) for a in albums if key(a) not in mapping]
  for k in list(retry):
   if k in mapping:retry.pop(k,None)
- report={'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
+ report={'engine':'4.2','provider_errors':errors[-100:],'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
  for p,content in [(root/'artwork.js','window.RC_ART = '+json.dumps(mapping)+';\n'),(root/'missing-artwork.txt','\n'.join(remaining)),(cachefile,json.dumps(cache,ensure_ascii=False)),(state,json.dumps(report,indent=2))]:
   tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(content);tmp.replace(p)
  print(f'Active covers: {report["active_available"]}/{len(albums)}; missing: {len(remaining)}; attempted: {len(attempted)}; cooldown: {report["cooldown"]}',flush=True)
+# Probe known releases before spending a full batch on unavailable providers.
+probe={'id':-1,'artist':'Kendrick Lamar','name':'DAMN.','type':'album'}
+print('Provider diagnostic: Kendrick Lamar — DAMN.',flush=True)
+probe_urls=resolve(probe)
+print('Diagnostic matched URLs:',len(probe_urls),flush=True)
+if not probe_urls and not healthy:
+ print('STOP: no provider returned a usable API response. Check HTTP/network errors above.',flush=True)
+ checkpoint()
+ raise SystemExit(0)
+consecutive_failures=0
 for batch in range(batches):
  missing=[a for a in albums if not path(key(a)).exists() and key(a) not in attempted and retry.get(key(a),{}).get('next',0)<=time.time()]
  missing.sort(key=lambda a:(a.get('type')=='single',retry.get(key(a),{}).get('count',0),a['artist'].lower(),a['id']))
@@ -116,16 +139,18 @@ for batch in range(batches):
  with ThreadPoolExecutor(max_workers=4) as pool:
   pending={}
   def finish(f):
+   global consecutive_failures
    k,url=f.result();pending.pop(f,None)
-   if url:cache[k]=url;retry.pop(k,None)
+   if url:cache[k]=url;retry.pop(k,None);consecutive_failures=0
    else:
-    failed.append(k);cache.pop(k,None)
+    failed.append(k);cache.pop(k,None);consecutive_failures+=1
     count=retry.get(k,{}).get('count',0)+1
     retry[k]={'count':count,'next':time.time()+min(604800,21600*2**min(count-1,5))}
    print(k,'OK' if url else 'RETRY LATER',flush=True)
   for a in missing[:limit]:
-   if time.monotonic()>=deadline:break
-   if all(blocked.get(h,0)>time.time() for h in ['itunes.apple.com','api.deezer.com']) and os.getenv('MUSICBRAINZ','0')!='1' and not (cache.get(key(a)) or overrides.get(key(a)) or a.get('artwork_url')):break
+   if time.monotonic()>=deadline or consecutive_failures>=12:
+    print('Stopping batch: time budget or 12 consecutive failures',flush=True);break
+   if all(blocked.get(h,0)>time.time() for h in ['itunes.apple.com','api.deezer.com']) and os.getenv('MUSICBRAINZ','1')!='1' and not (cache.get(key(a)) or overrides.get(key(a)) or a.get('artwork_url')):break
    k=key(a);attempted.add(k)
    print('Searching',a['artist'],a['name'],flush=True)
    try:urls=resolve(a)
@@ -136,4 +161,5 @@ for batch in range(batches):
    if len(pending)>=8:finish(next(as_completed(pending)))
   for f in as_completed(list(pending)):finish(f)
  checkpoint()
+ if consecutive_failures>=12:break
 checkpoint()
