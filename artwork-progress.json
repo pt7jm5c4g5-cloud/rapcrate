@@ -1,10 +1,18 @@
 {
-  "offset": 240,
-  "available": 145,
+  "offset": 360,
+  "available": 255,
   "attempted": 120,
   "failed": [
-    "a:76",
-    "a:134"
+    "a:161",
+    "a:181",
+    "a:185",
+    "a:201",
+    "a:202",
+    "a:208",
+    "a:214",
+    "a:223",
+    "a:229",
+    "a:230"
   ],
-  "unattempted": 666
+  "unattempted": 548
 }
