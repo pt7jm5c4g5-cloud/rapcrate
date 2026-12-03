@@ -1,5 +1,5 @@
 import json, pathlib, re, time, urllib.request, urllib.parse, urllib.error, io, os, unicodedata
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from PIL import Image
 root=pathlib.Path(__file__).parent
 out=root/'img';out.mkdir(exist_ok=True)
@@ -21,9 +21,12 @@ def get(url,api=False):
   if time.time()<blocked.get(host,0):return None
   time.sleep(max(0,3-(time.monotonic()-last.get(host,0))));last[host]=time.monotonic()
  try:
-  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'RapCrateArtwork/3.0 (personal fan project)'}),timeout=20) as r:return r.read(12000000)
+  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'RapCrateArtwork/3.0 (personal fan project)'}),timeout=8) as r:return r.read(12000000)
  except urllib.error.HTTPError as e:
   print('HTTP',e.code,host,flush=True)
+  if api and e.code==503:
+   blocked[host]=time.time()+600
+   print('Pausing unavailable provider:',host,flush=True)
   if api and e.code==429:
    retry=e.headers.get('Retry-After','900');blocked[host]=time.time()+max(60,int(retry) if retry.isdigit() else 900)
  except Exception as e:print(host,type(e).__name__,flush=True)
@@ -73,6 +76,7 @@ def resolve(a):
  j=api('https://api.deezer.com/search/album',{'q':term}) or {}
  urls=[x.get('cover_medium') for x in j.get('data',[]) if match(a,x.get('title',''),x.get('artist',{}).get('name',''))]
  if urls:return urls
+ if os.getenv('MUSICBRAINZ','0')!='1':return []
  j=api('https://musicbrainz.org/ws/2/release-group/',{'query':f'releasegroup:"{a["name"]}" AND artist:"{a["artist"]}"','fmt':'json','limit':10}) or {}
  return ['https://coverartarchive.org/release-group/'+x['id']+'/front-250' for x in j.get('release-groups',[]) if any(match(a,x.get('title',''),y.get('name','')) for y in x.get('artist-credit',[]))]
 state=root/'artwork-progress.json'; old=load(state,{})
@@ -80,15 +84,27 @@ missing=[a for a in albums if not path('a:'+str(a['id'])).exists()]
 # Rotate failures behind new items, so hard covers cannot starve the queue.
 previous=set(old.get('failed',[]));missing.sort(key=lambda a:('a:'+str(a['id']) in previous,a['artist'].lower(),a['id']))
 limit=max(1,int(os.getenv('BATCH','250'))); selected=missing[:limit];failed=[]
+print(f'Starting: {len(selected)} missing covers; MusicBrainz enabled: {os.getenv("MUSICBRAINZ","0")=="1"}',flush=True)
 with ThreadPoolExecutor(max_workers=8) as pool:
- futures=[]
- for a in selected:
-  key='a:'+str(a['id']);futures.append(pool.submit(save,(key,resolve(a))))
- for f in futures:
-  key,url=f.result()
-  if url:cache[key]=url
-  else:failed.append(key);cache.pop(key,None)
-  print(key,'OK' if url else 'FAILED',flush=True)
+ futures={}
+ for i,a in enumerate(selected,1):
+  key='a:'+str(a['id'])
+  print(f'[{i}/{len(selected)}] Searching {a["artist"]} - {a["name"]}',flush=True)
+  try:urls=resolve(a)
+  except Exception as e:
+   print(key,type(e).__name__,str(e),flush=True);urls=[]
+  futures[pool.submit(save,(key,urls))]=key
+  for f in list(futures):
+   if f.done():
+    k,url=f.result();futures.pop(f)
+    if url:cache[k]=url
+    else:failed.append(k);cache.pop(k,None)
+    print(k,'OK' if url else 'FAILED',flush=True)
+ for f in as_completed(futures):
+  k,url=f.result()
+  if url:cache[k]=url
+  else:failed.append(k);cache.pop(k,None)
+  print(k,'OK' if url else 'FAILED',flush=True)
 keys=['a:'+str(a['id']) for a in albums]+['p:'+n for n in data['artists']]
 mapping={k:path(k).relative_to(root).as_posix() for k in keys if path(k).exists()}
 remaining=[k for k in keys if k.startswith('a:') and k not in mapping]
