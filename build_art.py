@@ -10,6 +10,12 @@ def load(p,default):
  except (OSError,ValueError):return default
 cache=load(cachefile,{}); overrides=load(root/'artwork-overrides.json',{})
 last={};blocked={}
+import threading
+lock=threading.Lock()
+retryfile=root/'artwork-progress.json'
+old=load(retryfile,{})
+retry=old.get('retry',{})
+blocked.update({k:v for k,v in old.get('provider_cooldowns',{}).items() if v>time.time()})
 def norm(s):
  s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower().replace('$','s')
  return re.sub(r'[^a-z0-9]','',s)
@@ -17,17 +23,19 @@ def title(s):
  return norm(re.sub(r'\s*[-–]\s*(?:single|ep)$|\s*[\[(](?:deluxe|remastered|explicit|expanded)[^\])]*[\])]$', '',s,flags=re.I))
 def get(url,api=False):
  host=urllib.parse.urlsplit(url).netloc
- if api:
+ with lock:
   if time.time()<blocked.get(host,0):return None
-  time.sleep(max(0,3-(time.monotonic()-last.get(host,0))));last[host]=time.monotonic()
+  interval=3.2 if api else 0.25
+  time.sleep(max(0,interval-(time.monotonic()-last.get(host,0))))
+  last[host]=time.monotonic()
  try:
   with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'RapCrateArtwork/3.0 (personal fan project)'}),timeout=8) as r:return r.read(12000000)
  except urllib.error.HTTPError as e:
   print('HTTP',e.code,host,flush=True)
-  if api and e.code==503:
+  if e.code==503:
    blocked[host]=time.time()+600
    print('Pausing unavailable provider:',host,flush=True)
-  if api and e.code==429:
+  if e.code==429:
    retry=e.headers.get('Retry-After','900');blocked[host]=time.time()+max(60,int(retry) if retry.isdigit() else 900)
  except Exception as e:print(host,type(e).__name__,flush=True)
  return None
@@ -76,40 +84,55 @@ def resolve(a):
  j=api('https://api.deezer.com/search/album',{'q':term}) or {}
  urls=[x.get('cover_medium') for x in j.get('data',[]) if match(a,x.get('title',''),x.get('artist',{}).get('name',''))]
  if urls:return urls
+ if a.get('type')=='single':
+  j=api('https://itunes.apple.com/search',{'term':term,'entity':'song','limit':30,'country':'US'}) or {}
+  urls=[x['artworkUrl100'].replace('100x100','300x300') for x in j.get('results',[]) if x.get('artworkUrl100') and x.get('trackCount')==1 and match(a,x.get('trackName',''),x.get('artistName','')) and title(x.get('collectionName',''))==title(a['name'])]
+  if urls:return urls
  if os.getenv('MUSICBRAINZ','0')!='1':return []
  j=api('https://musicbrainz.org/ws/2/release-group/',{'query':f'releasegroup:"{a["name"]}" AND artist:"{a["artist"]}"','fmt':'json','limit':10}) or {}
  return ['https://coverartarchive.org/release-group/'+x['id']+'/front-250' for x in j.get('release-groups',[]) if any(match(a,x.get('title',''),y.get('name','')) for y in x.get('artist-credit',[]))]
-state=root/'artwork-progress.json'; old=load(state,{})
-missing=[a for a in albums if not path('a:'+str(a['id'])).exists()]
-# Rotate failures behind new items, so hard covers cannot starve the queue.
-previous=set(old.get('failed',[]));missing.sort(key=lambda a:('a:'+str(a['id']) in previous,a['artist'].lower(),a['id']))
-limit=max(1,int(os.getenv('BATCH','250'))); selected=missing[:limit];failed=[]
-print(f'Starting: {len(selected)} missing covers; MusicBrainz enabled: {os.getenv("MUSICBRAINZ","0")=="1"}',flush=True)
-with ThreadPoolExecutor(max_workers=8) as pool:
- futures={}
- for i,a in enumerate(selected,1):
-  key='a:'+str(a['id'])
-  print(f'[{i}/{len(selected)}] Searching {a["artist"]} - {a["name"]}',flush=True)
-  try:urls=resolve(a)
-  except Exception as e:
-   print(key,type(e).__name__,str(e),flush=True);urls=[]
-  futures[pool.submit(save,(key,urls))]=key
-  for f in list(futures):
-   if f.done():
-    k,url=f.result();futures.pop(f)
-    if url:cache[k]=url
-    else:failed.append(k);cache.pop(k,None)
-    print(k,'OK' if url else 'FAILED',flush=True)
- for f in as_completed(futures):
-  k,url=f.result()
-  if url:cache[k]=url
-  else:failed.append(k);cache.pop(k,None)
-  print(k,'OK' if url else 'FAILED',flush=True)
-keys=['a:'+str(a['id']) for a in albums]+['p:'+n for n in data['artists']]
-mapping={k:path(k).relative_to(root).as_posix() for k in keys if path(k).exists()}
-remaining=[k for k in keys if k.startswith('a:') and k not in mapping]
-(root/'artwork.js').write_text('window.RC_ART = '+json.dumps(mapping)+';\n')
-(root/'missing-artwork.txt').write_text('\n'.join(remaining))
-cachefile.write_text(json.dumps(cache,ensure_ascii=False))
-state.write_text(json.dumps({'offset':0,'available':len(mapping),'attempted':len(selected),'failed':failed,'unattempted':len(missing)-len(selected)},indent=2))
-print(f'{len(mapping)} available; {len(selected)} attempted; {len(failed)} failed; {len(missing)-len(selected)} not attempted',flush=True)
+state=root/'artwork-progress.json'
+limit=max(1,int(os.getenv('BATCH','250')))
+batches=max(1,min(8,int(os.getenv('BATCHES','3'))))
+deadline=time.monotonic()+max(60,int(os.getenv('ARTWORK_SECONDS','3000')))
+failed=[]; attempted=set()
+allkeys=['a:'+str(a['id']) for a in data['albums']]+['p:'+n for n in data['artists']]
+def key(a):return 'a:'+str(a['id'])
+def checkpoint():
+ mapping={k:path(k).relative_to(root).as_posix() for k in allkeys if path(k).exists()}
+ remaining=[key(a) for a in albums if key(a) not in mapping]
+ for k in list(retry):
+  if k in mapping:retry.pop(k,None)
+ report={'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
+ for p,content in [(root/'artwork.js','window.RC_ART = '+json.dumps(mapping)+';\n'),(root/'missing-artwork.txt','\n'.join(remaining)),(cachefile,json.dumps(cache,ensure_ascii=False)),(state,json.dumps(report,indent=2))]:
+  tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(content);tmp.replace(p)
+ print(f'Active covers: {report["active_available"]}/{len(albums)}; missing: {len(remaining)}; attempted: {len(attempted)}; cooldown: {report["cooldown"]}',flush=True)
+for batch in range(batches):
+ missing=[a for a in albums if not path(key(a)).exists() and key(a) not in attempted and retry.get(key(a),{}).get('next',0)<=time.time()]
+ missing.sort(key=lambda a:(retry.get(key(a),{}).get('count',0),a['artist'].lower(),a['id']))
+ if not missing or time.monotonic()>=deadline:break
+ print(f'Batch {batch+1}/{batches}: up to {min(limit,len(missing))} covers',flush=True)
+ with ThreadPoolExecutor(max_workers=4) as pool:
+  pending={}
+  def finish(f):
+   k,url=f.result();pending.pop(f,None)
+   if url:cache[k]=url;retry.pop(k,None)
+   else:
+    failed.append(k);cache.pop(k,None)
+    count=retry.get(k,{}).get('count',0)+1
+    retry[k]={'count':count,'next':time.time()+min(604800,21600*2**min(count-1,5))}
+   print(k,'OK' if url else 'RETRY LATER',flush=True)
+  for a in missing[:limit]:
+   if time.monotonic()>=deadline:break
+   if all(blocked.get(h,0)>time.time() for h in ['itunes.apple.com','api.deezer.com']) and os.getenv('MUSICBRAINZ','0')!='1' and not (cache.get(key(a)) or overrides.get(key(a)) or a.get('artwork_url')):break
+   k=key(a);attempted.add(k)
+   print('Searching',a['artist'],a['name'],flush=True)
+   try:urls=resolve(a)
+   except Exception as e:print(k,type(e).__name__,str(e),flush=True);urls=[]
+   pending[pool.submit(save,(k,urls))]=k
+   for f in list(pending):
+    if f.done():finish(f)
+   if len(pending)>=8:finish(next(as_completed(pending)))
+  for f in as_completed(list(pending)):finish(f)
+ checkpoint()
+checkpoint()
