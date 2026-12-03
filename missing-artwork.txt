@@ -1,81 +1,13 @@
-p:Lazer Dim 700
-p:Lil Durk
-p:Lil Uzi Vert
-p:Lil Wayne
-p:Lil' Kim
-p:Little Simz
-p:Logic
-p:Lucki
-p:Ludacris
-p:Lupe Fiasco
-p:MF DOOM
-p:Mac Miller
-p:Madvillain
-p:Megan Thee Stallion
-p:Migos
-p:Missy Elliott
-p:Mobb Deep
-p:Mos Def
-p:Nas
-p:Nelly
-p:Nettspend
-p:Nicki Minaj
-p:OsamaSon
-p:Outkast
-p:Playboi Carti
-p:Pop Smoke
-p:Public Enemy
-p:Pusha T
-p:Queen Latifah
-p:Raekwon
-p:Run the Jewels
-p:Scarface
-p:Schoolboy Q
-p:Skepta
-p:Slayr
-p:Snoop Dogg
-p:Summrs
-p:T.I.
-p:Talib Kweli
-p:Tee Grizzley
-p:The Notorious B.I.G.
-p:The Roots
-p:Three 6 Mafia
-p:Travis Scott
-p:Trippie Redd
-p:Tyler, The Creator
-p:UGK
-p:Vince Staples
-p:Wale
-p:Wu-Tang Clan
-p:XXXTentacion
-p:Yeat
-p:Yhapojj
-p:Young Thug
-p:prettifun
-p:xaviersobased
 a:76
 a:134
 a:161
-a:181
-a:185
-a:201
-a:202
 a:214
 a:223
-a:230
-a:294
 a:302
 a:306
 a:345
-a:410
-a:411
-a:413
 a:442
 a:519
 a:701
 a:704
 a:707
-p:Autumn!
-p:Glokk40Spaz
-p:Gunna
