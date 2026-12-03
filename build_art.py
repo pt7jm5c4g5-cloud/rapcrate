@@ -14,12 +14,12 @@ import threading
 lock=threading.Lock()
 retryfile=root/'artwork-progress.json'
 old=load(retryfile,{})
-retry=old.get('retry',{}) if old.get('engine')=='5.1' else {}
+retry=old.get('retry',{}) if old.get('engine')=='5.2' else {}
 blocked.update({k:v for k,v in old.get('provider_cooldowns',{}).items() if v>time.time()})
 errors=[]
 healthy=set()
 provider_failures={}
-print('Artwork Engine 5.1 — smart title matching',flush=True)
+print('Artwork Engine 5.2 — targeted candidate recovery',flush=True)
 def norm(s):
  s=unicodedata.normalize('NFKD',s.lower().translate(str.maketrans({'$':'s','ø':'o','&':' and ','’':"'"}))).encode('ascii','ignore').decode()
  return re.sub(r'[^a-z0-9]','',s)
@@ -65,7 +65,10 @@ def save(job):
   try:
    b=get(u)
    if not b:continue
-   im=Image.open(io.BytesIO(b)).convert('RGB');im.thumbnail((320,320));tmp=path(key).with_suffix('.tmp');im.save(tmp,'WEBP',quality=82);tmp.replace(path(key));return key,u
+   im=Image.open(io.BytesIO(b)).convert('RGB')
+   w,h=im.size
+   if min(w,h)<150 or not .85<=w/h<=1.18:continue
+   im.thumbnail((320,320));tmp=path(key).with_suffix('.tmp');im.save(tmp,'WEBP',quality=82);tmp.replace(path(key));return key,u
   except Exception as e:print('IMAGE ERROR',key,type(e).__name__,str(e),flush=True);continue
  return key,None
 aliases={134:['Half Blood (BloodLuxe)','Half Blood Bloodluxe','Half Blood / Bloodluxe','Half Blood: Bloodluxe'],181:['In My Lifetime, Vol. 1'],185:['The Blueprint 2: The Gift & The Curse'],201:['War & Peace Vol. 1 (The War Disc)'],202:['War & Peace Vol. 2 (The Peace Disc)'],230:['Extinction Level Event 2: The Wrath of God'],294:['Set the Tone (Guns & Roses)'],410:["Lupe Fiasco's Food & Liquor"],411:["Lupe Fiasco's The Cool"],413:['Food & Liquor II: The Great American Rap Album Pt. 1']}
@@ -85,7 +88,8 @@ def canonical(s,artist):
 def score(a,t,artist):
  artists={norm(x) for x in [a['artist'],*artist_alias.get(a['artist'],[]),*a.get('artist_aliases',[])]}
  if a['id']==1119:artists.add(norm('8 Ball'))
- if norm(artist) not in artists:return 0
+ credit=re.sub(r'\s*\(\d+\)', '',artist)
+ if norm(credit) not in artists and not any(norm(part) in artists for part in re.split(r'\s+(?:&|and|x|aka|with)\s+|,\s*',credit,flags=re.I)):return 0
  names=[a['name'],*aliases.get(a['id'],[]),*a.get('aliases',[])]
  if edition(t)-set().union(*(edition(n) for n in names)):return 0
  x=canonical(t,artist)
@@ -142,6 +146,14 @@ def resolve_primary(a):
   j=api('https://api.deezer.com/search/album',{'q':term}) or {}
   urls=ranked(a,[(x.get('title',''),x.get('artist',{}).get('name',''),x.get('cover_medium')) for x in j.get('data',[])],'Deezer')
   if any(urls):return urls
+ for hint in hints.get(k,[])[:2]:
+  term=hint['artist']+' '+hint['title']
+  j=api('https://itunes.apple.com/search',{'term':term,'entity':'album','limit':30,'country':'US'}) or {}
+  urls=apple(j.get('results',[]),a)
+  if urls:return urls
+  j=api('https://api.deezer.com/search/album',{'q':term}) or {}
+  urls=ranked(a,[(x.get('title',''),x.get('artist',{}).get('name',''),x.get('cover_medium')) for x in j.get('data',[])],'Deezer')
+  if urls:return urls
  if a.get('type')=='single':
   j=api('https://itunes.apple.com/search',{'term':term,'entity':'song','limit':30,'country':'US'}) or {}
   urls=[x['artworkUrl100'].replace('100x100','300x300') for x in j.get('results',[]) if x.get('artworkUrl100') and x.get('trackCount')==1 and match(a,x.get('trackName',''),x.get('artistName','')) and title(x.get('collectionName',''))==title(a['name'])]
@@ -152,6 +164,19 @@ def resolve_primary(a):
 # Additional providers are opt-in; metadata discovery does not grant artwork rights.
 # Approved URLs can be placed in artwork-overrides.json using stable a:ID keys.
 candidates=load(root/'artwork-candidates.json',{})
+# Metadata-only hints; no Discogs images are copied into the public game.
+hints=load(root/'artwork-search-hints.json',{})
+for k, entries in hints.items():
+ try:i=int(k.split(':')[1])
+ except (ValueError,IndexError):continue
+ for entry in entries:
+  ar,t=entry['artist'],entry['title']
+  aliases.setdefault(i,[]).append(t)
+  # Full credits are searched only for this release.
+  for a in albums:
+   if a['id']==i:
+    a.setdefault('artist_aliases',[]).append(ar)
+    break
 def discover(a):
  k='a:'+str(a['id']); found=[]
  term=a['artist']+' '+a['name']
@@ -177,7 +202,7 @@ def discover(a):
 def resolve(a):
  urls=resolve_primary(a)
  if urls:return urls
- if a['id']>=0:discover(a)
+ if a['id']>=0 and key(a) not in hints and os.getenv('DISCOVERY','0')=='1':discover(a)
  return []
 from collections import Counter
 artist_counts=Counter(a['artist'] for a in albums if not path('a:'+str(a['id'])).exists())
@@ -193,7 +218,7 @@ def checkpoint():
  remaining=[key(a) for a in albums if key(a) not in mapping]
  for k in list(retry):
   if k in mapping:retry.pop(k,None)
- report={'missing_releases':[{'id':key(a),'artist':a['artist'],'title':a['name'],'type':a.get('type','unclassified'),'retry':retry.get(key(a),{})} for a in albums if key(a) in remaining],'engine':'5.1','provider_errors':errors[-100:],'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
+ report={'missing_releases':[{'id':key(a),'artist':a['artist'],'title':a['name'],'type':a.get('type','unclassified'),'retry':retry.get(key(a),{})} for a in albums if key(a) in remaining],'engine':'5.2','provider_errors':errors[-100:],'available':len(mapping),'active_available':len(albums)-len(remaining),'active_total':len(albums),'active_missing':len(remaining),'attempted':len(attempted),'failed':failed,'unattempted':sum(k not in attempted and k not in retry for k in remaining),'cooldown':sum(retry.get(k,{}).get('next',0)>time.time() for k in remaining),'retry':retry,'provider_cooldowns':blocked}
  for p,content in [(root/'artwork.js','window.RC_ART = '+json.dumps(mapping)+';\n'),(root/'missing-artwork.txt','\n'.join(remaining)),(cachefile,json.dumps(cache,ensure_ascii=False)),(state,json.dumps(report,indent=2)),(root/'artwork-candidates.json',json.dumps(candidates,indent=2,ensure_ascii=False))]:
   tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(content);tmp.replace(p)
  print(f'Active covers: {report["active_available"]}/{len(albums)}; missing: {len(remaining)}; attempted: {len(attempted)}; cooldown: {report["cooldown"]}',flush=True)
@@ -209,7 +234,7 @@ if not probe_urls and not healthy and not any(isinstance(v,str) for v in cache.v
 consecutive_failures=0
 for batch in range(batches):
  missing=[a for a in albums if not path(key(a)).exists() and key(a) not in attempted and retry.get(key(a),{}).get('next',0)<=time.time()]
- missing.sort(key=lambda a:(a.get('type')=='single',retry.get(key(a),{}).get('count',0),a['artist'].lower(),a['id']))
+ missing.sort(key=lambda a:(key(a) not in hints,a.get('type')=='single',retry.get(key(a),{}).get('count',0),a['artist'].lower(),a['id']))
  if not missing or time.monotonic()>=deadline:break
  print(f'Batch {batch+1}/{batches}: up to {min(limit,len(missing))} covers',flush=True)
  with ThreadPoolExecutor(max_workers=4) as pool:
