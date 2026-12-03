@@ -1,0 +1,30 @@
+name: Build Grail Hunter HD covers
+on:
+  workflow_dispatch:
+    inputs:
+      authorized:
+        description: 'I have permission to download and republish the cached or override artwork'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: rap-crate
+  cancel-in-progress: false
+jobs:
+  build:
+    if: inputs.authorized == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python build_grail_hd.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A img/hd grail-hd-report.json
+          git diff --cached --quiet || (git commit -m 'Build Grail Hunter HD covers' && git push)
